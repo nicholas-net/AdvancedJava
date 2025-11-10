@@ -18,7 +18,6 @@ export class AppComponent implements OnInit{
   constructor(private httpClient:HttpClient){}
 
   private baseURL:string='http://localhost:8080';
-
   private getUrl:string = this.baseURL + '/room/reservation/v1/';
   private postUrl:string = this.baseURL + '/room/reservation/v1';
   public submitted!:boolean;
@@ -28,11 +27,19 @@ export class AppComponent implements OnInit{
   currentCheckInVal!:string;
   currentCheckOutVal!:string;
 
+  welcomeMessageEng$!: Observable<string>;
+  welcomeMessageFre$!: Observable<string>;
+
     ngOnInit(){
       this.roomsearch= new FormGroup({
         checkin: new FormControl(' '),
         checkout: new FormControl(' ')
       });
+
+      this.welcomeMessageEng$ = this.httpClient.get(this.baseURL + '/welcome/?lang=en-US', { responseType: 'text' });
+      this.welcomeMessageFre$ = this.httpClient.get(this.baseURL + '/welcome/?lang=fr-CA', { responseType: 'text' });
+
+
 
  //     this.rooms=ROOMS;
 
