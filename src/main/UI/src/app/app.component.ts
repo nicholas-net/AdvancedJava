@@ -54,12 +54,17 @@ export class AppComponent implements OnInit{
   }
 
     onSubmit({value,valid}:{value:Roomsearch,valid:boolean}){
-      this.getAll().subscribe(
+      this.getAll().subscribe(rooms => {
+        console.log(Object.values(rooms)[0]);
+        this.rooms=<Room[]>Object.values(rooms)[0];
 
-        rooms => {console.log(Object.values(rooms)[0]);this.rooms=<Room[]>Object.values(rooms)[0]; }
+          this.rooms.forEach(room => {
+            room.priceUSA = room.price;
+            room.priceCANADA = room.price;
+            room.priceEUROPE = room.price;
 
-
-      );
+        });
+      });
     }
     reserveRoom(value:string){
       this.request = new ReserveRoomRequest(value, this.currentCheckInVal, this.currentCheckOutVal);
@@ -107,6 +112,9 @@ export interface Room{
   roomNumber:string;
   price:string;
   links:string;
+  priceUSA:string;
+  priceCANADA:string;
+  priceEUROPE:string;
 
 }
 export class ReserveRoomRequest {
